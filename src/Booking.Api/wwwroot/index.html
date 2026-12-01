@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>Тихий сад — бронирование столов</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#booking">Перейти к бронированию</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Тихий сад, главная"><span class="brand-mark" aria-hidden="true"></span>Тихий сад</a>
+      <nav aria-label="Разделы">
+        <a href="#booking" data-section="booking">Бронирование</a>
+        <a href="#reservations" data-section="reservations">Мои брони <span id="reservation-count" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Вечер<br>в Тихом саду</h1>
+        <p>Выберите время и стол на схеме зала.<br class="desktop-break"> Мы сразу подтвердим бронь.</p>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Интерьер ресторана при вечернем освещении"></div>
+    </section>
+
+    <section id="booking" class="booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <h2 id="booking-title" tabindex="-1">Забронировать стол</h2>
+      </div>
+
+      <div class="booking-layout">
+        <div class="controls">
+          <form id="filters">
+            <label for="date">Дата</label>
+            <input id="date" name="date" type="date" required>
+            <div class="fields">
+              <div><label for="time">Время</label><input id="time" name="time" type="time" required></div>
+              <div><label for="duration">Длительность</label><select id="duration" name="duration"><option value="60">1 час</option><option value="90" selected>1,5 часа</option><option value="120">2 часа</option><option value="180">3 часа</option></select></div>
+            </div>
+            <label for="guests">Гостей</label>
+            <div class="counter">
+              <button type="button" id="fewer" aria-label="Уменьшить число гостей">−</button>
+              <input id="guests" name="guests" type="number" min="1" max="6" value="2" required>
+              <button type="button" id="more" aria-label="Увеличить число гостей">+</button>
+            </div>
+            <button type="submit" class="button search" id="search">Найти свободные столы</button>
+            <p class="form-note">Время ресторана · UTC+3</p>
+          </form>
+          <div class="selection" id="selection" hidden>
+            <span id="selection-title"></span>
+            <button type="button" class="button primary" id="confirm">Подтвердить бронь</button>
+          </div>
+        </div>
+
+        <div class="room" aria-labelledby="room-title">
+          <div class="room-heading">
+            <div><h3 id="room-title">Схема зала</h3><p id="slot-label">Выберите дату и время</p></div>
+            <ul class="legend" aria-label="Обозначения">
+              <li><i></i> Свободен</li><li><i></i> Выбран</li><li><i></i> Недоступен</li>
+            </ul>
+          </div>
+          <div class="plan" id="plan" aria-label="Столы ресторана" aria-busy="true">
+            <div class="windows" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="entrance" aria-hidden="true">Вход</div>
+            <div class="table-group" id="tables"></div>
+          </div>
+          <p id="booking-message" class="room-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservations" class="reservations" aria-labelledby="reservations-title" hidden>
+      <div class="section-head"><h2 id="reservations-title" tabindex="-1">Мои брони</h2><button class="button outline" type="button" id="refresh">Обновить</button></div>
+      <p class="history-intro">Брони из этого браузера. Чтобы добавить бронь с другого устройства, введите её код.</p>
+      <form class="lookup" id="lookup">
+        <div><label for="code">Код брони</label><input id="code" placeholder="Например, 79d620f8-…" required></div>
+        <button class="button outline" type="submit">Найти бронь</button>
+      </form>
+      <p class="history-message" id="history-message" role="status"></p>
+      <div class="reservation-list" id="reservation-list"></div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>Тихий сад</span><span>Онлайн-бронирование</span></footer>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <div class="dialog-body">
+      <h2 id="cancel-title">Отменить бронь?</h2>
+      <p id="cancel-detail"></p>
+      <form method="dialog" class="dialog-actions">
+        <button class="button outline" value="keep" autofocus>Оставить бронь</button>
+        <button class="button danger" value="cancel">Отменить бронь</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
